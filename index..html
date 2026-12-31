@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year Pappa Mummy ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:linear-gradient(#1a237e,#6a1b9a,#ad1457);color:white;text-align:center;overflow-x:hidden}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:25px}
+h1{font-size:42px;margin:12px}.name{font-size:50px;color:#ffe29a;font-weight:bold}
+p{font-size:20px;line-height:1.8;max-width:650px}
+button{background:#ffe29a;color:#222;border:0;padding:16px 30px;border-radius:40px;font-size:18px;font-weight:bold;cursor:pointer}
+.card{background:rgba(255,255,255,.16);padding:28px;border-radius:22px}
+.gold{color:#ffe29a;font-style:italic;font-size:32px}
+.hidden{display:none}
+.float{position:fixed;bottom:-60px;z-index:50;pointer-events:none;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-115vh);opacity:0}}
+.spark{position:fixed;width:8px;height:8px;border-radius:50%;z-index:60;pointer-events:none}
+</style>
+</head>
+<body>
+<section id="start">
+<p>FROM AARYA ❤️</p><div style="font-size:80px">🙏</div>
+<h1>Happy New Year,</h1><div class="name">Pappa Mummy</div>
+<p>Tumchyasathi ek chota surprise banavlay.<br>Bagha na ❤️</p><br>
+<button onclick="openSurprise()">Tap to Open Surprise ❤️</button>
+</section>
+
+<div id="surprise" class="hidden">
+<section><h1>Happy New Year Pappa Mummy 🎆</h1>
+<p>Navin varshachya khup khup shubhechha!<br>Tumhi dogha maza saglyat motha aadhar aahat.</p>
+<p style="font-size:50px">🌸 ❤️ 🌸</p>
+<div id="countdown" style="font-size:28px;color:#ffe29a;font-weight:bold"></div></section>
+
+<section><h1>Tumchyasathi ek note 💌</h1><div class="card">
+<p>Pappa, Mummy, thank you mala evdha prem dilyabaddal.<br>
+Tumhi kayam majhya sobat ubhe rahila, pratyek veli.<br><br>
+<b>2027 madhe tumhala khup changli health milu de.<br>
+Tumhi kayam hasat raha, kayam happy raha.</b><br><br>
+Tumcha ashirwad hech mazi saglyat mothi takad ahe. 🙏</p>
+<br><p class="gold">- Tumchi, Aarya ❤️</p></div></section>
+
+<section><h1>Mazya wishes tumchyasathi 🌟</h1>
+<p>💪 Changli Health<br><br>😊 Kayam Happy Raha<br><br>🏆 Saglya wishes purna hou de<br><br>🙏 Dev tumhala kayam sukhi thevo<br><br>❤️ Apan sagle kayam sobat rahu</p></section>
+
+<section><div style="font-size:80px">❤️</div>
+<h1 style="color:#ffe29a">I Love You Pappa Mummy</h1><br>
+<p>Tumhi aahat mhanun mi ahe.<br>Happy New Year 2027! 🎆</p>
+<p class="gold">- Tumchi, Aarya ❤️</p></section>
+</div>
+
+<script>
+function openSurprise(){
+document.getElementById('start').style.display='none';
+document.getElementById('surprise').classList.remove('hidden');
+window.scrollTo(0,0);startFloating();boom();setInterval(boom,1100);
+setInterval(function(){let d=new Date('2027-01-01T00:00:00')-new Date();let e=document.getElementById('countdown');if(d<=0){e.textContent='🎆 Happy New Year Pappa Mummy! 🎆';}else{let h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);e.textContent='2027 yeyla: '+h+' taas '+m+' minute '+s+' second ⏰';}},1000);
+}
+function startFloating(){
+const items=['❤️','🌸','✨','💖','🙏'];
+setInterval(function(){let e=document.createElement('div');e.className='float';e.textContent=items[Math.floor(Math.random()*items.length)];e.style.left=Math.random()*95+'vw';e.style.fontSize=(24+Math.random()*30)+'px';e.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(e);setTimeout(function(){e.remove()},10000);},500);
+}
+function boom(){
+let cx=Math.random()*window.innerWidth,cy=Math.random()*window.innerHeight*0.55+40;
+let colors=['#ffe29a','#ff5c8a','#ffffff','#7afcff','#b28dff'];
+for(let i=0;i<45;i++){let s=document.createElement('div');s.className='spark';s.style.background=colors[Math.floor(Math.random()*colors.length)];s.style.left=cx+'px';s.style.top=cy+'px';document.body.appendChild(s);let a=Math.random()*Math.PI*2,d=70+Math.random()*150;s.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+(Math.cos(a)*d)+'px,'+(Math.sin(a)*d+70)+'px)',opacity:0}],{duration:1200,easing:'ease-out'});setTimeout(function(){s.remove()},1700);}
+}
+</script>
+</body>
+</html>
